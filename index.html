@@ -1,29 +1,1386 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu Nombre | Portafolio</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: auto; padding: 24px; line-height: 1.6; color: #222; }
-    .proyecto { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-    img { max-width: 100%; border-radius: 6px; }
-    a { color: #0b63ce; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3ecdd">
+    <title>Mireidi Castelán — Mechatronics Engineer</title>
+    <meta name="description" content="Mireidi Castelán — Mechatronics Engineering student focused on robotics, automation, computer vision and intelligent systems.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+        /* ============================================================
+           TOKENS
+        ============================================================ */
+        :root {
+            --cream: #f3ecdd;
+            --paper: #faf6ec;
+            --ink: #1c1915;
+            --muted: #665f52;
+            --tomato: #e5472a;
+            --cobalt: #2d4fd1;
+            --mustard: #f0b429;
+            --green: #2f7a5b;
+
+            --serif: "Fraunces", Georgia, serif;
+            --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+            --radius: 22px;
+            --wrap: 1160px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font: 400 17px/1.6 var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.lock { overflow: hidden; }
+
+        a { color: inherit; }
+        ul { list-style: none; }
+        button { font: inherit; color: inherit; }
+
+        :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+        ::selection { background: var(--ink); color: var(--cream); }
+
+        .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
+
+        section[id] { scroll-margin-top: 72px; }
+
+        h1, h2, h3, .serif {
+            font-family: var(--serif);
+            font-weight: 700;
+            letter-spacing: -.025em;
+        }
+
+        .mono-label {
+            font: 500 12px/1 var(--mono);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font: 700 14px/1 var(--sans);
+            padding: 14px 24px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper);
+            color: var(--ink);
+            text-decoration: none;
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+        .btn.solid { background: var(--ink); color: var(--cream); }
+        .btn.small { padding: 10px 18px; font-size: 13px; }
+
+        /* ============================================================
+           HEADER
+        ============================================================ */
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--cream);
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .top .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font: 700 18px var(--serif);
+            letter-spacing: -.02em;
+            text-decoration: none;
+        }
+
+        .logo-mark { position: relative; width: 26px; height: 20px; }
+        .logo-mark i { position: absolute; border: 2px solid var(--ink); }
+        .logo-mark i:nth-child(1) { width: 16px; height: 16px; border-radius: 50%; background: var(--tomato); left: 0; top: 2px; }
+        .logo-mark i:nth-child(2) { width: 14px; height: 14px; background: var(--cobalt); right: 0; top: 4px; }
+
+        .top nav { display: flex; gap: 30px; }
+
+        .top nav a {
+            font: 500 14px var(--sans);
+            text-decoration: none;
+            padding: 4px 0;
+            background: linear-gradient(var(--tomato), var(--tomato)) 0 100% / 0 3px no-repeat;
+            transition: background-size .25s;
+        }
+
+        .top nav a:hover { background-size: 100% 3px; }
+
+        /* ============================================================
+           HERO
+        ============================================================ */
+        .hero { padding: 72px 0 96px; }
+
+        .hero .wrap {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero .mono-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper);
+        }
+
+        .hero .dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(46px, 7.4vw, 100px);
+            line-height: .98;
+            margin: 28px 0 28px;
+        }
+
+        .hero h1 em { font-style: italic; }
+        .hero h1 .c1 { color: var(--tomato); }
+        .hero h1 .c2 { color: var(--cobalt); }
+
+        .hero p.lead {
+            max-width: 520px;
+            font-size: 20px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+
+        .hero .actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .shapes { width: 100%; height: auto; overflow: visible; }
+
+        .shapes .spin { transform-box: fill-box; transform-origin: center; animation: spin 50s linear infinite; }
+        .shapes .float { animation: float 7s ease-in-out infinite; }
+        .shapes .float2 { animation: float 9s ease-in-out -3s infinite reverse; }
+        .shapes .float3 { animation: float 8s ease-in-out -5s infinite; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+        /* ============================================================
+           ABOUT
+        ============================================================ */
+        .about {
+            border-top: 2px solid var(--ink);
+            border-bottom: 2px solid var(--ink);
+            background: var(--paper);
+            padding: 96px 0;
+        }
+
+        .about .wrap {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .about h2 {
+            font-size: clamp(32px, 4.6vw, 58px);
+            line-height: 1.08;
+        }
+
+        .about h2 em { font-style: italic; color: var(--tomato); }
+
+        .about p { margin-top: 24px; max-width: 540px; color: var(--muted); }
+
+        .bring li {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 4px 12px;
+            padding: 20px 0;
+            border-top: 2px solid var(--ink);
+        }
+
+        .bring li:last-child { border-bottom: 2px solid var(--ink); }
+
+        .bring .num {
+            width: 34px; height: 34px;
+            display: grid; place-items: center;
+            border: 2px solid var(--ink);
+            border-radius: 50%;
+            font: 700 13px var(--mono);
+            grid-row: span 2;
+        }
+
+        .bring li:nth-child(1) .num { background: var(--tomato); color: var(--cream); }
+        .bring li:nth-child(2) .num { background: var(--cobalt); color: var(--cream); }
+        .bring li:nth-child(3) .num { background: var(--mustard); }
+
+        .bring strong { font: 700 19px var(--serif); letter-spacing: -.01em; }
+        .bring span.d { color: var(--muted); font-size: 15px; }
+
+        /* ============================================================
+           PROJECTS
+        ============================================================ */
+        .projects { padding: 120px 0 40px; }
+
+        .section-head { max-width: 640px; margin-bottom: 64px; }
+
+        .section-head h2 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1; margin: 16px 0 18px; }
+        .section-head p { color: var(--muted); font-size: 18px; }
+
+        .case {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            background: var(--bg);
+            color: var(--fg);
+            border: 2px solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: 8px 8px 0 var(--ink);
+            overflow: hidden;
+            margin-bottom: 64px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .case:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--ink); }
+
+        .case:nth-child(even) .case-stage { order: 2; border-right: 0; border-left: 2px solid var(--ink); }
+
+        .case-stage {
+            position: relative;
+            min-height: 380px;
+            background: var(--paper);
+            border-right: 2px solid var(--ink);
+            color: var(--ink);
+            overflow: hidden;
+        }
+
+        .case-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+        .case-stage::after, .m-stage::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 14px; bottom: 14px;
+            padding: 7px 11px;
+            background: var(--ink);
+            color: var(--paper);
+            border-radius: 999px;
+            font: 500 11px/1 var(--mono);
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .case-body { padding: 44px 44px 40px; display: flex; flex-direction: column; gap: 18px; cursor: pointer; }
+
+        .case-kicker { display: flex; gap: 12px; align-items: center; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+        .case-kicker b {
+            display: grid; place-items: center;
+            width: 30px; height: 30px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        .case h3 { font-size: clamp(28px, 3.3vw, 40px); line-height: 1.05; }
+        .case-sum { font-size: 17px; opacity: .92; }
+
+        .case-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; }
+
+        .case-metrics li { padding: 14px 12px 14px 0; }
+        .case-metrics li + li { padding-left: 14px; border-left: 2px solid currentColor; }
+        .case-metrics b { display: block; font: 700 28px/1.1 var(--serif); letter-spacing: -.02em; }
+        .case-metrics span { font-size: 12px; opacity: .85; line-height: 1.3; display: block; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .chips li {
+            font: 500 11px/1 var(--mono);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            padding: 7px 11px;
+            border: 1.5px solid currentColor;
+            border-radius: 999px;
+        }
+
+        .case .btn { align-self: flex-start; background: var(--cream); margin-top: 6px; }
+        .case .btn .arr { transition: transform .2s; }
+        .case .btn:hover .arr { transform: translateX(4px); }
+
+        /* ============================================================
+           SKILLS
+        ============================================================ */
+        .skills { padding: 80px 0 120px; }
+
+        .skills h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1; margin: 16px 0 44px; }
+
+        .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .skill {
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            padding: 24px 22px;
+            transition: transform .2s;
+        }
+
+        .skill:hover { transform: translateY(-4px) rotate(-.6deg); }
+
+        .skill i { display: block; width: 22px; height: 22px; border: 2px solid var(--ink); margin-bottom: 18px; }
+        .skill:nth-child(1) i { background: var(--tomato); border-radius: 50%; }
+        .skill:nth-child(2) i { background: var(--cobalt); }
+        .skill:nth-child(3) i { background: var(--mustard); border-radius: 50% 50% 0 0; }
+        .skill:nth-child(4) i { background: var(--green); border-radius: 0 50% 50% 50%; }
+
+        .skill h3 { font-size: 20px; margin-bottom: 8px; }
+        .skill p { font-size: 15px; color: var(--muted); }
+
+        /* ============================================================
+           CONTACT
+        ============================================================ */
+        .contact { padding: 0 0 110px; }
+
+        .contact-box {
+            background: var(--mustard);
+            border: 2px solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: 8px 8px 0 var(--ink);
+            padding: clamp(36px, 6vw, 80px);
+        }
+
+        .contact-box h2 { font-size: clamp(38px, 6.4vw, 84px); line-height: 1; max-width: 800px; }
+        .contact-box h2 em { font-style: italic; }
+
+        .mail {
+            display: inline-block;
+            margin: 36px 0 28px;
+            font: 700 clamp(22px, 3.4vw, 40px) var(--serif);
+            letter-spacing: -.02em;
+            text-decoration: none;
+            border-bottom: 3px solid var(--ink);
+            word-break: break-all;
+        }
+
+        .mail:hover { color: var(--cream); background: var(--ink); border-bottom-color: var(--ink); }
+
+        .contact-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        footer { border-top: 2px solid var(--ink); }
+
+        footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px 0 28px; color: var(--muted); font-size: 14px; }
+
+        /* ============================================================
+           MODAL
+        ============================================================ */
+        dialog {
+            border: 2px solid var(--ink);
+            border-radius: var(--radius);
+            padding: 0;
+            width: min(1080px, calc(100% - 24px));
+            max-height: calc(100vh - 24px);
+            overflow: auto;
+            background: var(--cream);
+            color: var(--ink);
+            margin: auto;
+            box-shadow: 10px 10px 0 var(--ink);
+        }
+
+        dialog[open] { animation: pop .35s cubic-bezier(.2, .9, .3, 1); }
+        dialog::backdrop { background: rgba(28, 25, 21, .62); animation: fade .3s; }
+
+        @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+        @keyframes fade { from { opacity: 0; } }
+
+        .m-close {
+            position: sticky;
+            top: 14px;
+            display: block;
+            width: max-content;
+            margin: 14px 14px -50px auto;
+            z-index: 5;
+        }
+
+        .m-head { background: var(--bg); color: var(--fg); padding: 64px clamp(24px, 5vw, 56px) 40px; }
+        .m-head .case-kicker { margin-bottom: 18px; }
+        .m-head h2 { font-size: clamp(34px, 5vw, 60px); line-height: 1.02; max-width: 780px; }
+        .m-head p { margin-top: 16px; max-width: 640px; font-size: 18px; opacity: .94; }
+
+        .m-stage {
+            position: relative;
+            height: clamp(280px, 46vh, 460px);
+            background: var(--paper);
+            border-block: 2px solid var(--ink);
+            overflow: hidden;
+        }
+
+        .m-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+        .m-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 48px;
+            padding: 48px clamp(24px, 5vw, 56px) 56px;
+        }
+
+        .m-side { display: flex; flex-direction: column; gap: 32px; }
+
+        .m-meta dt { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+        .m-meta dt:first-child { margin-top: 0; }
+        .m-meta dd { font-weight: 500; }
+
+        .m-metrics li { padding: 14px 0; border-top: 2px solid var(--ink); }
+        .m-metrics li:last-child { border-bottom: 2px solid var(--ink); }
+        .m-metrics b { display: block; font: 700 40px/1 var(--serif); letter-spacing: -.03em; color: var(--bg); }
+        .m-metrics span { font-size: 13px; color: var(--muted); }
+
+        .m-main h3 { font-size: 26px; margin-bottom: 10px; }
+        .m-main section { margin-bottom: 36px; }
+        .m-main p { color: var(--muted); max-width: 600px; }
+
+        .acc { border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); margin-top: 12px; overflow: hidden; }
+
+        .acc-h {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            font: 700 17px var(--sans);
+            text-align: left;
+        }
+
+        .acc-h:hover { background: rgba(28, 25, 21, .04); }
+
+        .plus { position: relative; flex: none; width: 18px; height: 18px; }
+        .plus::before, .plus::after { content: ""; position: absolute; background: var(--ink); left: 0; top: 8px; width: 18px; height: 2px; transition: transform .3s; }
+        .plus::after { transform: rotate(90deg); }
+        .acc.open .plus::after { transform: rotate(0); }
+
+        .acc-p { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+        .acc.open .acc-p { grid-template-rows: 1fr; }
+        .acc-in { overflow: hidden; }
+        .acc-in > div { padding: 4px 20px 22px; }
+
+        .specs { width: 100%; border-collapse: collapse; font-size: 15px; }
+        .specs th { text-align: left; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 10px 0; width: 38%; vertical-align: top; border-top: 1px solid rgba(28, 25, 21, .18); }
+        .specs td { padding: 8px 0; border-top: 1px solid rgba(28, 25, 21, .18); }
+        .specs tr:first-child th, .specs tr:first-child td { border-top: 0; }
+
+        .tick { display: grid; gap: 10px; font-size: 15px; }
+        .tick li { padding-left: 26px; position: relative; }
+        .tick li::before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); }
+
+        .bars { display: grid; gap: 16px; }
+        .bar-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+        .bar { height: 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); overflow: hidden; }
+        .bar i { display: block; height: 100%; width: 0; background: var(--bg); border-right: 2px solid var(--ink); transition: width 1s cubic-bezier(.2, .8, .2, 1) .15s; }
+        .acc.open .bar i { width: var(--w); }
+
+        /* ============================================================
+           3D ROVER
+        ============================================================ */
+        .r-scene { position: absolute; inset: 0; perspective: 1000px; cursor: grab; touch-action: pan-y; user-select: none; }
+        .r-scene.grab { cursor: grabbing; }
+
+        .r-world, .r-model, .cub { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+
+        .r-shadow {
+            position: absolute;
+            left: -120px; top: -70px;
+            width: 240px; height: 140px;
+            border-radius: 50%;
+            background: rgba(28, 25, 21, .16);
+            transform: translateY(34px) rotateX(90deg);
+        }
+
+        .face { position: absolute; border: 2.5px solid var(--ink); background: var(--fc); backface-visibility: hidden; }
+        .face.t { background: color-mix(in srgb, var(--fc), #fff 16%); }
+        .face.u { background: color-mix(in srgb, var(--fc), #000 30%); }
+        .face.l, .face.r { background: color-mix(in srgb, var(--fc), #000 10%); }
+        .face.b { background: color-mix(in srgb, var(--fc), #000 18%); }
+
+        /* ============================================================
+           REVEAL
+        ============================================================ */
+        .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .js .reveal.in { opacity: 1; transform: none; }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 960px) {
+            .hero .wrap, .about .wrap { grid-template-columns: 1fr; }
+            .shapes { max-width: 380px; margin: 0 auto; }
+            .case { grid-template-columns: 1fr; }
+            .case-stage, .case:nth-child(even) .case-stage { order: 0; min-height: 300px; border: 0; border-bottom: 2px solid var(--ink); }
+            .case-body { padding: 32px 26px 30px; }
+            .skill-grid { grid-template-columns: repeat(2, 1fr); }
+            .m-grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            .top nav { display: none; }
+            .hero { padding: 48px 0 64px; }
+            .case-metrics b { font-size: 22px; }
+            .skill-grid { grid-template-columns: 1fr; }
+            .projects { padding-top: 80px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; }
+            .js .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
 </head>
+
 <body>
-  <h1>Tu Nombre</h1>
-  <p>Breve descripción: a qué te dedicas y qué te interesa.</p>
 
-  <h2>Proyectos</h2>
-  <div class="proyecto">
-    <h3>Nombre del proyecto</h3>
-    <img src="proyecto1.png" alt="Captura del proyecto">
-    <p>Qué hace, qué hiciste tú y qué herramientas usaste.</p>
-    <a href="https://github.com/tuusuario/proyecto">Ver proyecto</a>
-  </div>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="#top"><span class="logo-mark"><i></i><i></i></span>Mireidi Castelán</a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#projects">Case studies</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a class="btn small" href="#contact">Let's talk</a>
+        </div>
+    </header>
 
-  <h2>Contacto</h2>
-  <p><a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></p>
+    <main id="top">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <span class="mono-label"><span class="dot"></span>Mechatronics Engineering student</span>
+                    <h1>I build machines that <em class="c1">see</em>, <em class="c2">think</em> and move.</h1>
+                    <p class="lead">Robotics, automation, computer vision and intelligent systems — from the circuit board to the code that runs on it.</p>
+                    <div class="actions">
+                        <a class="btn solid" href="#projects">See case studies <span>↓</span></a>
+                        <a class="btn" href="#">Download CV</a>
+                    </div>
+                </div>
+
+                <svg class="shapes" viewBox="0 0 460 460" role="img" aria-label="Composition of geometric shapes">
+                    <g class="spin">
+                        <circle cx="230" cy="230" r="205" fill="none" stroke="#1c1915" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+                        <circle cx="230" cy="25" r="11" fill="#f0b429" stroke="#1c1915" stroke-width="3"/>
+                    </g>
+                    <g class="float">
+                        <circle cx="190" cy="215" r="118" fill="#2d4fd1" stroke="#1c1915" stroke-width="3.5"/>
+                        <circle cx="190" cy="215" r="38" fill="#faf6ec" stroke="#1c1915" stroke-width="3.5"/>
+                        <circle cx="190" cy="215" r="10" fill="#1c1915"/>
+                    </g>
+                    <g class="float2">
+                        <rect x="215" y="205" width="165" height="165" fill="#e5472a" stroke="#1c1915" stroke-width="3.5" transform="rotate(10 297 287)"/>
+                        <line x1="250" y1="262" x2="345" y2="282" stroke="#1c1915" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="244" y1="296" x2="320" y2="310" stroke="#1c1915" stroke-width="3.5" stroke-linecap="round"/>
+                    </g>
+                    <g class="float3">
+                        <path d="M62 408 a84 84 0 0 1 168 0 z" fill="#f0b429" stroke="#1c1915" stroke-width="3.5" stroke-linejoin="round"/>
+                    </g>
+                    <g stroke="#1c1915" stroke-width="2" fill="none">
+                        <line x1="72" y1="62" x2="308" y2="62"/>
+                        <line x1="72" y1="54" x2="72" y2="70"/>
+                        <line x1="308" y1="54" x2="308" y2="70"/>
+                    </g>
+                    <text x="190" y="50" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1c1915">Ø 236</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="wrap">
+                <div class="reveal">
+                    <span class="mono-label">About</span>
+                    <h2 style="margin-top:18px">I like projects I can hold, test, break — and <em>fix.</em></h2>
+                    <p>I'm a Mechatronics Engineering student working where mechanics, electronics and software meet. I'm looking for opportunities to learn on real systems and contribute to a team.</p>
+                </div>
+
+                <ul class="bring reveal">
+                    <li><span class="num">01</span><strong>End-to-end thinking</strong><span class="d">Mechanics, electronics and code treated as one system.</span></li>
+                    <li><span class="num">02</span><strong>Built and tested</strong><span class="d">Every case study below started as a real prototype.</span></li>
+                    <li><span class="num">03</span><strong>Clear documentation</strong><span class="d">Decisions, specs and results written down so others can build on them.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="projects" id="projects">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <span class="mono-label">Case studies</span>
+                    <h2>Work you can <em style="font-style:italic;color:var(--tomato)">play with.</em></h2>
+                    <p>Each card shows a live preview and the key numbers. Move your cursor over the preview, then open the case study for the full technical breakdown.</p>
+                </div>
+                <div id="cases"></div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="skills" id="skills">
+            <div class="wrap">
+                <span class="mono-label">Toolbox</span>
+                <h2>What I work with</h2>
+                <div class="skill-grid">
+                    <div class="skill reveal"><i></i><h3>Programming</h3><p>Python, C / C++, MATLAB</p></div>
+                    <div class="skill reveal"><i></i><h3>Electronics</h3><p>Arduino, ESP32, sensors, PCB basics</p></div>
+                    <div class="skill reveal"><i></i><h3>Vision &amp; AI</h3><p>OpenCV, image processing, machine learning</p></div>
+                    <div class="skill reveal"><i></i><h3>Design &amp; control</h3><p>CAD, control systems, PLC, ROS</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="wrap">
+                <div class="contact-box reveal">
+                    <span class="mono-label">Contact</span>
+                    <h2 style="margin-top:18px">Let's build something <em>together.</em></h2>
+                    <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+                    <div class="contact-links">
+                        <a class="btn" href="#">LinkedIn</a>
+                        <a class="btn" href="#">GitHub</a>
+                        <a class="btn solid" href="#">Download CV</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 Mireidi Castelán</span>
+            <span>Mechatronics Engineering</span>
+        </div>
+    </footer>
+
+    <dialog id="modal" aria-labelledby="m-title"></dialog>
+
+    <script>
+    /* ============================================================
+       CONTENT — everything below is EXAMPLE TEXT. Replace it with
+       your real projects, numbers and links.
+    ============================================================ */
+    const PROJECTS = [
+        {
+            id: 'arm', kind: 'arm', n: '01', area: 'Robotics', bg: 'var(--tomato)', fg: 'var(--cream)',
+            title: 'Two-link pick-and-place arm',
+            label: 'Live · move your cursor',
+            summary: 'A 2-DOF arm that solves inverse kinematics in real time and follows a target smoothly.',
+            tags: ['C++', 'Arduino', 'Kinematics'],
+            metrics: [{ v: 2, s: '', l: 'degrees of freedom' }, { v: 1.5, s: ' mm', d: 1, l: 'repeatability' }, { v: 60, s: ' Hz', l: 'control loop' }],
+            meta: { Role: 'Mechanical design + control', Year: '2026', Team: 'Solo project', Stack: 'C++, Arduino, servo motors' },
+            problem: 'Repetitive pick-and-place tasks need a low-cost arm that is accurate and easy to reprogram.',
+            approach: 'Modeled the arm as two links, derived closed-form inverse kinematics, then tuned the motion smoothing so movement stays fluid without overshoot.',
+            details: [
+                { t: 'Kinematics', type: 'specs', rows: [['Joints', '2 revolute'], ['Link lengths', '160 mm / 140 mm'], ['Solver', 'Closed-form IK, elbow-up'], ['Workspace', 'Annular sector in front of base']] },
+                { t: 'Control loop', type: 'list', items: ['Target smoothing with exponential easing', 'Joint limits enforced before commands reach the servos', 'Serial protocol between PC and microcontroller'] },
+                { t: 'Performance', type: 'bars', rows: [['Positional accuracy', 92], ['Motion smoothness', 85], ['Repeatability', 90]] }
+            ],
+            result: 'The arm reaches any point in its workspace smoothly and repeats a pick-and-place cycle without drift.'
+        },
+        {
+            id: 'vision', kind: 'vision', n: '02', area: 'Computer vision', bg: 'var(--cobalt)', fg: 'var(--cream)',
+            title: 'Part detection and tracking',
+            label: 'Live · cursor drags the gear',
+            summary: 'A vision pipeline that finds, classifies and tracks parts on a table in real time.',
+            tags: ['Python', 'OpenCV', 'Deep learning'],
+            metrics: [{ v: 3, s: '', l: 'part classes' }, { v: 30, s: ' FPS', l: 'on laptop CPU' }, { v: 94, s: '%', l: 'detection accuracy' }],
+            meta: { Role: 'Dataset, model, tracking', Year: '2025', Team: 'Solo project', Stack: 'Python, OpenCV' },
+            problem: 'Sorting parts by hand is slow and inconsistent. A fixed camera can tell parts apart automatically.',
+            approach: 'Collected and labeled a small dataset, trained a lightweight detector, and added tracking so each part keeps its identity between frames.',
+            details: [
+                { t: 'Model', type: 'specs', rows: [['Architecture', 'Lightweight CNN detector'], ['Classes', '3 part types'], ['Input', '640 × 480, 30 FPS'], ['Framework', 'Python + OpenCV']] },
+                { t: 'Pipeline', type: 'list', items: ['Capture and undistort each frame', 'Detect and filter by confidence', 'Track with nearest-centroid matching', 'Publish class and position to the controller'] },
+                { t: 'Results', type: 'bars', rows: [['Precision', 94], ['Recall', 90], ['Tracking stability', 88]] }
+            ],
+            result: 'Parts are detected and tracked in real time on a laptop CPU, ready to drive a sorting mechanism.'
+        },
+        {
+            id: 'rover', kind: 'rover', n: '03', area: 'Mobile robotics', bg: 'var(--mustard)', fg: 'var(--ink)',
+            title: 'Autonomous mobile rover',
+            label: 'Drag to rotate in 3D',
+            summary: 'A four-wheel rover with LiDAR and camera that maps its surroundings and avoids obstacles.',
+            tags: ['CAD', 'ROS', 'LiDAR'],
+            metrics: [{ v: 4, s: '', l: 'drive motors' }, { v: 360, s: '°', l: 'obstacle scan' }, { v: 2.5, s: ' kg', d: 1, l: 'chassis weight' }],
+            meta: { Role: 'Chassis design + navigation', Year: '2025', Team: 'Team of 3', Stack: 'ROS, Python, CAD' },
+            problem: 'Navigating a cluttered space needs a compact platform that can perceive what is around it.',
+            approach: 'Designed a four-wheel chassis in CAD, mounted a LiDAR and a camera on the deck, and ran obstacle avoidance on a companion computer.',
+            details: [
+                { t: 'Mechanical', type: 'specs', rows: [['Drive', '4 DC motors with encoders'], ['Chassis', '3D-printed + aluminum frame'], ['Sensors', 'LiDAR, front camera, ultrasonic'], ['Power', 'Li-ion pack with regulation']] },
+                { t: 'Perception', type: 'list', items: ['360° LiDAR scan for the obstacle map', 'Front camera for visual cues', 'Encoder odometry fused with scan data'] },
+                { t: 'Navigation', type: 'bars', rows: [['Obstacle avoidance', 90], ['Path tracking', 82], ['Battery autonomy', 75]] }
+            ],
+            result: 'The rover drives through a cluttered room, builds a map and avoids obstacles without manual control.'
+        },
+        {
+            id: 'belt', kind: 'belt', n: '04', area: 'Automation', bg: 'var(--green)', fg: 'var(--cream)',
+            title: 'Automated sorting line',
+            label: 'Live simulation',
+            summary: 'A PLC-controlled conveyor that scans each item and pushes defective ones off the line.',
+            tags: ['PLC', 'Ladder logic', 'Sensors'],
+            metrics: [{ v: 1, s: '', l: 'PLC controller' }, { v: 98, s: '%', l: 'rejection accuracy' }, { v: 40, s: '/min', l: 'items throughput' }],
+            meta: { Role: 'PLC programming + wiring', Year: '2025', Team: 'Team of 2', Stack: 'PLC, ladder logic' },
+            problem: 'A packaging line needs to reject faulty items automatically without stopping the conveyor.',
+            approach: 'Programmed a sensor-triggered reject sequence: detect the item, track its position along the belt, and fire the pusher at the right moment.',
+            details: [
+                { t: 'Hardware', type: 'specs', rows: [['Controller', 'PLC with ladder logic'], ['Sensors', 'Photoelectric + proximity'], ['Actuator', 'Pneumatic pusher'], ['Belt speed', '0.25 m/s']] },
+                { t: 'Logic', type: 'list', items: ['Sensor edge detection per item', 'Shift register tracks the item to the pusher', 'Interlocks and emergency stop'] },
+                { t: 'Performance', type: 'bars', rows: [['Reject accuracy', 98], ['Uptime', 95], ['Throughput', 88]] }
+            ],
+            result: 'Defective items are removed reliably while the belt keeps running at full speed.'
+        }
+    ];
+
+    /* ============================================================
+       HELPERS
+    ============================================================ */
+    const INK = '#1c1915', CREAM = '#f3ecdd', PAPER = '#faf6ec';
+    const TOMATO = '#e5472a', COBALT = '#2d4fd1', MUSTARD = '#f0b429', GREEN = '#2f7a5b';
+    const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, k) => a + (b - a) * k;
+
+    // Runs step(dt) every frame, only while `el` is on screen.
+    function loop(el, step) {
+        let raf = null, last = 0, dead = false, staticDone = false;
+        const tick = now => {
+            raf = requestAnimationFrame(tick);
+            const dt = Math.min((now - last) / 1000, .05);
+            last = now;
+            step(dt);
+        };
+        const io = new IntersectionObserver(([e]) => {
+            if (dead) return;
+            if (e.isIntersecting) {
+                if (reduce) {
+                    if (!staticDone) { for (let i = 0; i < 90; i++) step(.03); staticDone = true; }
+                    return;
+                }
+                if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+            } else if (raf) {
+                cancelAnimationFrame(raf);
+                raf = null;
+            }
+        });
+        io.observe(el);
+        return () => { dead = true; io.disconnect(); if (raf) cancelAnimationFrame(raf); raf = null; };
+    }
+
+    function mountCanvas(el, stage) {
+        const c = document.createElement('canvas');
+        el.appendChild(c);
+        const ctx = c.getContext('2d');
+        let w = 0, h = 0, t = 0, mouse = null;
+
+        const fit = () => {
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const d = Math.min(devicePixelRatio || 1, 2);
+            w = r.width; h = r.height;
+            c.width = Math.round(w * d);
+            c.height = Math.round(h * d);
+            ctx.setTransform(d, 0, 0, d, 0, 0);
+            stage.resize(w, h);
+            if (reduce) stage.frame(ctx, w, h, .03, t, null);
+        };
+
+        fit();
+        const ro = new ResizeObserver(fit);
+        ro.observe(el);
+
+        el.addEventListener('pointermove', e => {
+            const r = c.getBoundingClientRect();
+            mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+        });
+        el.addEventListener('pointerleave', () => { mouse = null; });
+
+        const stop = loop(el, dt => {
+            if (!w) return;
+            t += dt;
+            stage.frame(ctx, w, h, dt, t, mouse);
+        });
+
+        return () => { stop(); ro.disconnect(); c.remove(); };
+    }
+
+    /* ============================================================
+       STAGE 1 — ROBOT ARM (inverse kinematics)
+    ============================================================ */
+    function armStage() {
+        let base, l1, l2, R, px, py;
+        return {
+            resize(w, h) {
+                base = { x: w * .16, y: h * .84 };
+                R = Math.min(w * .78, h * .95);
+                l1 = R * .52; l2 = R * .46; R = l1 + l2;
+                if (px === undefined) { px = base.x + R * .6; py = base.y - R * .4; }
+            },
+            frame(ctx, w, h, dt, t, m) {
+                let phi, r;
+                if (m) {
+                    phi = Math.atan2(m.y - base.y, m.x - base.x);
+                    r = Math.hypot(m.x - base.x, m.y - base.y);
+                } else {
+                    phi = -.65 + Math.sin(t * .9) * .5;
+                    r = R * (.66 + .22 * Math.sin(t * 1.3 + 1));
+                }
+                phi = clamp(phi, -1.35, -.04);
+                r = clamp(r, R * .42, R * .97);
+                const gx = base.x + Math.cos(phi) * r, gy = base.y + Math.sin(phi) * r;
+
+                const k = 1 - Math.exp(-dt * 7);
+                px = lerp(px, gx, k); py = lerp(py, gy, k);
+
+                const dx = px - base.x, dy = py - base.y;
+                const d = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + 1, l1 + l2 - 1);
+                const q2 = Math.acos(clamp((d * d - l1 * l1 - l2 * l2) / (2 * l1 * l2), -1, 1));
+                const q1 = Math.atan2(dy, dx) - Math.atan2(l2 * Math.sin(q2), l1 + l2 * Math.cos(q2));
+                const ex = base.x + l1 * Math.cos(q1), ey = base.y + l1 * Math.sin(q1);
+                const hx = ex + l2 * Math.cos(q1 + q2), hy = ey + l2 * Math.sin(q1 + q2);
+
+                ctx.clearRect(0, 0, w, h);
+
+                // grid
+                ctx.strokeStyle = 'rgba(28,25,21,.07)'; ctx.lineWidth = 1;
+                for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+                for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+                // workspace
+                ctx.save();
+                ctx.setLineDash([4, 7]); ctx.strokeStyle = 'rgba(28,25,21,.4)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(base.x, base.y, R * .97, -1.35, -.04); ctx.stroke();
+                ctx.beginPath(); ctx.arc(base.x, base.y, R * .42, -1.35, -.04); ctx.stroke();
+                ctx.restore();
+
+                // floor + base
+                ctx.fillStyle = INK;
+                ctx.fillRect(0, base.y + 26, w, 3);
+                ctx.fillRect(base.x - 36, base.y + 8, 72, 18);
+
+                // links
+                const link = (x1, y1, x2, y2, col) => {
+                    ctx.lineCap = 'round';
+                    ctx.strokeStyle = INK; ctx.lineWidth = 20;
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                    ctx.strokeStyle = col; ctx.lineWidth = 12;
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                };
+                link(base.x, base.y, ex, ey, TOMATO);
+                link(ex, ey, hx, hy, MUSTARD);
+
+                // gripper
+                const ang = q1 + q2, open = 8 + 5 * Math.sin(t * 3);
+                const nx = -Math.sin(ang), ny = Math.cos(ang);
+                ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round';
+                for (const s of [-1, 1]) {
+                    const sx = hx + nx * open * s, sy = hy + ny * open * s;
+                    ctx.beginPath(); ctx.moveTo(sx, sy);
+                    ctx.lineTo(sx + Math.cos(ang) * 18, sy + Math.sin(ang) * 18); ctx.stroke();
+                }
+
+                // joints
+                ctx.fillStyle = CREAM; ctx.lineWidth = 3;
+                for (const [x, y, rad] of [[base.x, base.y, 11], [ex, ey, 10], [hx, hy, 7]]) {
+                    ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); ctx.stroke();
+                }
+
+                // target
+                ctx.save();
+                ctx.setLineDash([3, 4]); ctx.strokeStyle = INK; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(gx, gy, 12, 0, 7); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.beginPath(); ctx.moveTo(gx - 5, gy); ctx.lineTo(gx + 5, gy); ctx.moveTo(gx, gy - 5); ctx.lineTo(gx, gy + 5); ctx.stroke();
+                ctx.restore();
+
+                // readout
+                const deg = q => (q * 180 / Math.PI).toFixed(1);
+                ctx.font = `500 12px ${MONO}`; ctx.fillStyle = INK; ctx.textAlign = 'left';
+                ctx.fillText(`θ1 ${deg(q1)}°   θ2 ${deg(q2)}°`, 16, 26);
+            }
+        };
+    }
+
+    /* ============================================================
+       STAGE 2 — VISION (detection boxes + tracking)
+    ============================================================ */
+    function visionStage() {
+        const defs = [
+            { k: 'gear', col: TOMATO }, { k: 'pcb', col: COBALT },
+            { k: 'bracket', col: MUSTARD }, { k: 'gear', col: GREEN }
+        ];
+        let objs = [];
+        return {
+            resize(w, h) {
+                if (objs.length) return;
+                objs = defs.map((d, i) => {
+                    const sgn = i % 2 ? -1 : 1;
+                    const vx = sgn * (34 + i * 9), vy = -sgn * (24 + i * 6);
+                    return {
+                        ...d, x: w * (.2 + .2 * i), y: h * (i % 2 ? .66 : .34), vx, vy, bvx: vx, bvy: vy,
+                        s: Math.min(w, h) * (.075 + .012 * (i % 3)), rot: i, vr: sgn * .7,
+                        bx: 0, by: 0, bw: 0, bh: 0, conf: .95, ct: 0, init: false
+                    };
+                });
+            },
+            frame(ctx, w, h, dt, t, m) {
+                ctx.clearRect(0, 0, w, h);
+
+                ctx.strokeStyle = 'rgba(28,25,21,.07)'; ctx.lineWidth = 1;
+                for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+                for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+                // scan line
+                const sx = ((t * .2) % 1) * (w + 60) - 30;
+                ctx.fillStyle = 'rgba(229,71,42,.12)'; ctx.fillRect(sx - 36, 0, 36, h);
+                ctx.fillStyle = TOMATO; ctx.fillRect(sx - 1, 0, 2, h);
+
+                objs.forEach((o, i) => {
+                    // movement
+                    if (i === 0 && m) {
+                        o.vx += (m.x - o.x) * dt * 3; o.vy += (m.y - o.y) * dt * 3;
+                        const sp = Math.hypot(o.vx, o.vy);
+                        if (sp > 260) { o.vx *= 260 / sp; o.vy *= 260 / sp; }
+                        o.vx *= Math.exp(-dt * 1.2); o.vy *= Math.exp(-dt * 1.2);
+                    } else if (i === 0) {
+                        o.vx = lerp(o.vx, o.bvx, dt * 2); o.vy = lerp(o.vy, o.bvy, dt * 2);
+                    }
+                    o.x += o.vx * dt; o.y += o.vy * dt;
+                    const pad = o.s * 1.3;
+                    if (o.x < pad || o.x > w - pad) { o.vx *= -1; o.bvx *= -1; o.x = clamp(o.x, pad, w - pad); }
+                    if (o.y < pad + 20 || o.y > h - pad) { o.vy *= -1; o.bvy *= -1; o.y = clamp(o.y, pad + 20, h - pad); }
+                    o.rot += o.vr * dt;
+
+                    // object
+                    ctx.save();
+                    ctx.translate(o.x, o.y);
+                    ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.fillStyle = o.col;
+                    ctx.rotate(o.rot);
+                    const s = o.s;
+                    if (o.k === 'gear') {
+                        for (let n = 0; n < 8; n++) {
+                            ctx.rotate(Math.PI / 4);
+                            ctx.beginPath(); ctx.rect(-s * .17, -s * 1.22, s * .34, s * .42); ctx.fill(); ctx.stroke();
+                        }
+                        ctx.beginPath(); ctx.arc(0, 0, s, 0, 7); ctx.fill(); ctx.stroke();
+                        ctx.fillStyle = PAPER;
+                        ctx.beginPath(); ctx.arc(0, 0, s * .32, 0, 7); ctx.fill(); ctx.stroke();
+                    } else if (o.k === 'pcb') {
+                        ctx.beginPath(); ctx.rect(-s * .95, -s * .95, s * 1.9, s * 1.9); ctx.fill(); ctx.stroke();
+                        ctx.fillStyle = INK; ctx.fillRect(-s * .35, -s * .35, s * .7, s * .7);
+                        ctx.fillStyle = PAPER;
+                        for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+                            ctx.beginPath(); ctx.arc(a * s * .66, b * s * .66, s * .09, 0, 7); ctx.fill();
+                        }
+                    } else {
+                        ctx.beginPath();
+                        ctx.moveTo(-s, -s); ctx.lineTo(-s * .3, -s); ctx.lineTo(-s * .3, s * .3);
+                        ctx.lineTo(s, s * .3); ctx.lineTo(s, s); ctx.lineTo(-s, s); ctx.closePath();
+                        ctx.fill(); ctx.stroke();
+                    }
+                    ctx.restore();
+
+                    // bounding box (lags slightly behind = tracking feel)
+                    const half = o.s * 1.3;
+                    const tx = o.x - half, ty = o.y - half, tw = half * 2, th = half * 2;
+                    if (!o.init) { o.bx = tx; o.by = ty; o.bw = tw; o.bh = th; o.init = true; }
+                    const k = 1 - Math.exp(-dt * 9);
+                    o.bx = lerp(o.bx, tx, k); o.by = lerp(o.by, ty, k); o.bw = lerp(o.bw, tw, k); o.bh = lerp(o.bh, th, k);
+                    o.ct -= dt;
+                    if (o.ct <= 0) { o.ct = .25 + Math.random() * .3; o.conf = .9 + Math.random() * .09; }
+
+                    const L = 13;
+                    ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'square';
+                    const { bx, by, bw, bh } = o;
+                    ctx.beginPath();
+                    ctx.moveTo(bx, by + L); ctx.lineTo(bx, by); ctx.lineTo(bx + L, by);
+                    ctx.moveTo(bx + bw - L, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + L);
+                    ctx.moveTo(bx + bw, by + bh - L); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw - L, by + bh);
+                    ctx.moveTo(bx + L, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + bh - L);
+                    ctx.stroke();
+
+                    const label = `${o.k} ${o.conf.toFixed(2)}`;
+                    ctx.font = `700 11px ${MONO}`;
+                    const tw2 = ctx.measureText(label).width + 12;
+                    const ly = by > 24 ? by - 20 : by + bh + 2;
+                    ctx.fillStyle = INK; ctx.fillRect(bx, ly, tw2, 18);
+                    ctx.fillStyle = PAPER; ctx.textAlign = 'left'; ctx.fillText(label, bx + 6, ly + 13);
+                });
+
+                // HUD
+                ctx.font = `700 11px ${MONO}`;
+                const hud = `DETECT · ${objs.length} OBJECTS · 30 FPS`;
+                const hw = ctx.measureText(hud).width + 16;
+                ctx.fillStyle = INK; ctx.fillRect(14, 14, hw, 22);
+                ctx.fillStyle = PAPER; ctx.fillText(hud, 22, 29);
+            }
+        };
+    }
+
+    /* ============================================================
+       STAGE 4 — CONVEYOR (PLC sorting line)
+    ============================================================ */
+    function beltStage() {
+        let W, H, bt, bh, bs, v, sx, px, dist;
+        let boxes = [], spawn = 0, ok = 0, bad = 0, flash = 0;
+        const push = { p: 0, dir: 0, box: null };
+        return {
+            resize(w, h) {
+                W = w; H = h;
+                bh = clamp(h * .24, 56, 92); bt = h * .36; bs = bh * .5;
+                v = w * .13; sx = w * .32; px = w * .62;
+                dist = (bh - bs) / 2 + bs * .75;
+            },
+            frame(ctx, w, h, dt, t) {
+                spawn -= dt;
+                if (spawn <= 0) {
+                    spawn = 1.5 + Math.random() * .3;
+                    boxes.push({ x: -bs, off: 0, bad: Math.random() < .32, scanned: false, found: false, pushing: false, falling: false, a: 1, counted: false });
+                }
+                flash = Math.max(0, flash - dt * 3);
+
+                for (const b of boxes) {
+                    if (!b.pushing) b.x += v * dt;
+                    if (!b.scanned && b.x >= sx) { b.scanned = true; b.found = b.bad; flash = 1; }
+                    if (b.found && !b.pushing && !b.falling && b.x >= px && push.dir === 0) { b.pushing = true; push.box = b; push.dir = 1; }
+                    if (!b.found && !b.counted && b.x >= px + bs) { b.counted = true; ok++; }
+                    if (b.falling) { b.off += 150 * dt; b.a -= dt * 1.6; }
+                }
+
+                if (push.dir === 1) {
+                    push.p += dt * 2.6;
+                    if (push.box) push.box.off = Math.min(push.p, 1) * dist;
+                    if (push.p >= 1) { push.p = 1; push.dir = -1; push.box.falling = true; push.box.pushing = false; bad++; }
+                } else if (push.dir === -1) {
+                    push.p -= dt * 2;
+                    if (push.p <= 0) { push.p = 0; push.dir = 0; push.box = null; }
+                }
+                boxes = boxes.filter(b => b.a > 0 && b.x < W + bs);
+
+                // ---- draw ----
+                ctx.clearRect(0, 0, w, h);
+                ctx.strokeStyle = 'rgba(28,25,21,.07)'; ctx.lineWidth = 1;
+                for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+                for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+                // reject bin
+                const binY = bt + bh + 8;
+                ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+                ctx.fillStyle = 'rgba(229,71,42,.14)';
+                ctx.beginPath();
+                ctx.moveTo(px - bs * 1.1, binY); ctx.lineTo(px - bs * 1.1, h - 18); ctx.lineTo(px + bs * 1.1, h - 18); ctx.lineTo(px + bs * 1.1, binY);
+                ctx.fill(); ctx.stroke();
+                ctx.font = `700 11px ${MONO}`; ctx.fillStyle = INK; ctx.textAlign = 'center';
+                ctx.fillText('REJECT', px, h - 28);
+                ctx.textAlign = 'right'; ctx.fillText('PASS  →', w - 14, bt + bh + 24);
+
+                // belt
+                ctx.fillStyle = '#ddd3bd'; ctx.fillRect(0, bt, w, bh);
+                ctx.strokeStyle = 'rgba(28,25,21,.22)'; ctx.lineWidth = 2;
+                for (let x = -((t * v) % 28); x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, bt + 3); ctx.lineTo(x, bt + bh - 3); ctx.stroke(); }
+                ctx.fillStyle = INK; ctx.fillRect(0, bt - 3, w, 5); ctx.fillRect(0, bt + bh - 2, w, 5);
+
+                // boxes
+                const yBase = bt + (bh - bs) / 2;
+                for (const b of boxes) {
+                    const y = yBase + b.off;
+                    ctx.globalAlpha = clamp(b.a, 0, 1);
+                    ctx.fillStyle = PAPER; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+                    ctx.beginPath(); ctx.rect(b.x - bs / 2, y, bs, bs); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = MUSTARD; ctx.fillRect(b.x - 3, y + 1.5, 6, bs - 3);
+                    if (b.bad) {
+                        ctx.strokeStyle = TOMATO; ctx.lineWidth = 3; ctx.lineJoin = 'miter';
+                        ctx.beginPath();
+                        ctx.moveTo(b.x - bs * .46, y + bs * .2); ctx.lineTo(b.x - bs * .2, y + bs * .5);
+                        ctx.lineTo(b.x - bs * .36, y + bs * .62); ctx.lineTo(b.x - bs * .1, y + bs * .9);
+                        ctx.stroke();
+                    }
+                    if (b.scanned) {
+                        ctx.fillStyle = b.found ? TOMATO : GREEN; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+                        ctx.beginPath(); ctx.arc(b.x + bs * .3, y - 9, 5, 0, 7); ctx.fill(); ctx.stroke();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+
+                // sensor
+                ctx.fillStyle = INK; ctx.fillRect(sx - 12, bt - 46, 24, 24);
+                ctx.fillStyle = TOMATO; ctx.fillRect(sx - 4, bt - 36, 8, 6);
+                ctx.save();
+                ctx.strokeStyle = TOMATO; ctx.lineWidth = 2 + flash * 4; ctx.globalAlpha = .45 + flash * .55;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath(); ctx.moveTo(sx, bt - 22); ctx.lineTo(sx, bt + bh); ctx.stroke();
+                ctx.restore();
+                ctx.font = `700 10px ${MONO}`; ctx.fillStyle = INK; ctx.textAlign = 'center';
+                ctx.fillText('SENSOR', sx, bt - 52);
+
+                // pusher
+                const plateY = yBase - 8 + push.p * dist;
+                ctx.fillStyle = INK;
+                ctx.fillRect(px - 5, bt - 18, 10, Math.max(0, plateY - (bt - 18)));
+                ctx.fillRect(px - 26, bt - 48, 52, 32);
+                ctx.fillRect(px - bs / 2 - 3, plateY, bs + 6, 8);
+                ctx.fillStyle = MUSTARD; ctx.fillRect(px - 18, bt - 41, 36, 6);
+                ctx.fillStyle = INK; ctx.fillText('PUSHER', px, bt - 54);
+
+                // HUD
+                ctx.textAlign = 'left'; ctx.font = `700 11px ${MONO}`;
+                ctx.fillStyle = INK; ctx.fillRect(14, 14, 98, 22);
+                ctx.fillStyle = (Math.floor(t * 2) % 2) ? GREEN : '#7fd0a5';
+                ctx.beginPath(); ctx.arc(28, 25, 4, 0, 7); ctx.fill();
+                ctx.fillStyle = PAPER; ctx.fillText('PLC · RUN', 40, 29);
+                ctx.fillStyle = INK;
+                ctx.fillText(`PASS ${ok}    REJECT ${bad}`, 14, 56);
+            }
+        };
+    }
+
+    /* ============================================================
+       STAGE 3 — ROVER (real CSS 3D, drag to rotate)
+    ============================================================ */
+    function mountRover(el) {
+        el.insertAdjacentHTML('beforeend', '<div class="r-scene"><div class="r-world"><div class="r-shadow"></div><div class="r-model"></div></div></div>');
+        const scene = el.querySelector('.r-scene');
+        const world = el.querySelector('.r-world');
+        const model = el.querySelector('.r-model');
+
+        const cuboid = (w, h, d, x, y, z, col) => {
+            const c = document.createElement('div');
+            c.className = 'cub';
+            c.style.setProperty('--fc', col);
+            c.style.transform = `translate3d(${x}px,${y}px,${z}px)`;
+            const faces = [
+                ['f', w, h, `translateZ(${d / 2}px)`],
+                ['b', w, h, `rotateY(180deg) translateZ(${d / 2}px)`],
+                ['r', d, h, `rotateY(90deg) translateZ(${w / 2}px)`],
+                ['l', d, h, `rotateY(-90deg) translateZ(${w / 2}px)`],
+                ['t', w, d, `rotateX(90deg) translateZ(${h / 2}px)`],
+                ['u', w, d, `rotateX(-90deg) translateZ(${h / 2}px)`]
+            ];
+            for (const [n, fw, fh, tf] of faces) {
+                const f = document.createElement('i');
+                f.className = 'face ' + n;
+                f.style.cssText = `width:${fw}px;height:${fh}px;left:${-fw / 2}px;top:${-fh / 2}px;transform:${tf}`;
+                c.appendChild(f);
+            }
+            return c;
+        };
+
+        const add = (...a) => model.appendChild(cuboid(...a));
+        add(150, 22, 96, 0, 0, 0, TOMATO);                 // chassis
+        add(112, 6, 70, 0, -14, -4, PAPER);                 // deck
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(16, 36, 36, sx * 84, 10, sz * 30, INK); // wheels
+        add(26, 16, 26, -20, -25, -6, MUSTARD);            // lidar base
+        add(8, 10, 8, -20, -38, -6, INK);                  // lidar top
+        add(30, 14, 12, 28, -23, 24, COBALT);              // camera body
+        add(10, 8, 6, 28, -23, 33, INK);                   // lens
+        add(14, 10, 8, -26, 2, 50, PAPER);                 // sensor left
+        add(14, 10, 8, 26, 2, 50, PAPER);                  // sensor right
+
+        let rx = -24, ry = 32, drag = false, lx = 0, ly = 0, hover = false, t = 0;
+
+        scene.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; scene.setPointerCapture(e.pointerId); scene.classList.add('grab'); });
+        scene.addEventListener('pointermove', e => {
+            if (!drag) return;
+            ry += (e.clientX - lx) * .6;
+            rx = clamp(rx - (e.clientY - ly) * .3, -75, -2);
+            lx = e.clientX; ly = e.clientY;
+        });
+        const release = () => { drag = false; scene.classList.remove('grab'); };
+        scene.addEventListener('pointerup', release);
+        scene.addEventListener('pointercancel', release);
+        scene.addEventListener('pointerenter', () => { hover = true; });
+        scene.addEventListener('pointerleave', () => { hover = false; });
+
+        const apply = () => {
+            const s = Math.min(el.clientWidth / 400, el.clientHeight / 270) || 1;
+            world.style.transform = `scale(${s}) translateY(${Math.sin(t * 1.6) * 3}px) rotateX(${rx}deg)`;
+            model.style.transform = `rotateY(${ry}deg)`;
+        };
+
+        const stop = loop(el, dt => {
+            t += dt;
+            if (!drag) ry += dt * (hover ? 42 : 18);
+            apply();
+        });
+        apply();
+
+        return () => { stop(); scene.remove(); };
+    }
+
+    function mountStage(kind, el) {
+        if (kind === 'arm') return mountCanvas(el, armStage());
+        if (kind === 'vision') return mountCanvas(el, visionStage());
+        if (kind === 'belt') return mountCanvas(el, beltStage());
+        if (kind === 'rover') return mountRover(el);
+        return () => {};
+    }
+
+    /* ============================================================
+       RENDER CARDS
+    ============================================================ */
+    const casesEl = document.getElementById('cases');
+
+    casesEl.innerHTML = PROJECTS.map(p => `
+        <article class="case reveal" data-id="${p.id}" style="--bg:${p.bg};--fg:${p.fg}">
+            <div class="case-stage" data-kind="${p.kind}" data-label="${p.label}"></div>
+            <div class="case-body">
+                <p class="case-kicker"><b>${p.n}</b>${p.area}</p>
+                <h3>${p.title}</h3>
+                <p class="case-sum">${p.summary}</p>
+                <ul class="case-metrics">
+                    ${p.metrics.map(m => `<li><b>${m.v}${m.s}</b><span>${m.l}</span></li>`).join('')}
+                </ul>
+                <ul class="chips">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+                <button class="btn open" type="button">Open case study <span class="arr">→</span></button>
+            </div>
+        </article>`).join('');
+
+    casesEl.querySelectorAll('.case-stage').forEach(el => mountStage(el.dataset.kind, el));
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    const dlg = document.getElementById('modal');
+    let destroyStage = null, opener = null;
+
+    function detailHTML(d) {
+        if (d.type === 'specs') return `<table class="specs">${d.rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>`;
+        if (d.type === 'list') return `<ul class="tick">${d.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+        return `<div class="bars">${d.rows.map(r => `<div><div class="bar-top"><span>${r[0]}</span><span>${r[1]}%</span></div><div class="bar"><i style="--w:${r[1]}%"></i></div></div>`).join('')}</div>`;
+    }
+
+    function openCase(id, trigger) {
+        const p = PROJECTS.find(x => x.id === id);
+        if (!p) return;
+        opener = trigger;
+        dlg.style.setProperty('--bg', p.bg);
+        dlg.style.setProperty('--fg', p.fg);
+
+        dlg.innerHTML = `
+            <button class="btn small m-close" type="button" data-close>Close ✕</button>
+            <div class="m-head">
+                <p class="case-kicker"><b>${p.n}</b>${p.area}</p>
+                <h2 id="m-title">${p.title}</h2>
+                <p>${p.summary}</p>
+            </div>
+            <div class="m-stage" data-label="${p.label}"></div>
+            <div class="m-grid">
+                <aside class="m-side">
+                    <dl class="m-meta">${Object.entries(p.meta).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+                    <ul class="m-metrics">${p.metrics.map(m => `<li><b data-v="${m.v}" data-s="${m.s}" data-d="${m.d || 0}">0</b><span>${m.l}</span></li>`).join('')}</ul>
+                </aside>
+                <div class="m-main">
+                    <section><h3>The problem</h3><p>${p.problem}</p></section>
+                    <section><h3>The approach</h3><p>${p.approach}</p></section>
+                    <section>
+                        <h3>Technical details</h3>
+                        ${p.details.map((d, i) => `
+                            <div class="acc${i === 0 ? ' open' : ''}">
+                                <button class="acc-h" type="button" aria-expanded="${i === 0}" aria-controls="acc-${i}">${d.t}<span class="plus"></span></button>
+                                <div class="acc-p" id="acc-${i}" role="region"><div class="acc-in"><div>${detailHTML(d)}</div></div></div>
+                            </div>`).join('')}
+                    </section>
+                    <section><h3>The result</h3><p>${p.result}</p></section>
+                </div>
+            </div>`;
+
+        dlg.scrollTop = 0;
+        dlg.showModal();
+        document.body.classList.add('lock');
+        destroyStage = mountStage(p.kind, dlg.querySelector('.m-stage'));
+        countUp(dlg);
+    }
+
+    function countUp(root) {
+        root.querySelectorAll('[data-v]').forEach(n => {
+            const v = +n.dataset.v, d = +n.dataset.d, s = n.dataset.s;
+            if (reduce) { n.textContent = v.toFixed(d) + s; return; }
+            const t0 = performance.now();
+            const run = now => {
+                const k = clamp((now - t0) / 1000, 0, 1);
+                n.textContent = (v * (1 - Math.pow(1 - k, 3))).toFixed(d) + s;
+                if (k < 1) requestAnimationFrame(run);
+            };
+            requestAnimationFrame(run);
+        });
+    }
+
+    casesEl.addEventListener('click', e => {
+        const card = e.target.closest('.case');
+        if (!card || !e.target.closest('.case-body')) return;
+        openCase(card.dataset.id, card.querySelector('.open'));
+    });
+
+    dlg.addEventListener('click', e => {
+        if (e.target === dlg || e.target.closest('[data-close]')) { dlg.close(); return; }
+        const h = e.target.closest('.acc-h');
+        if (h) {
+            const acc = h.parentElement;
+            const open = acc.classList.toggle('open');
+            h.setAttribute('aria-expanded', open);
+        }
+    });
+
+    dlg.addEventListener('close', () => {
+        if (destroyStage) { destroyStage(); destroyStage = null; }
+        document.body.classList.remove('lock');
+        if (opener) opener.focus();
+    });
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    const rio = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+    </script>
+
 </body>
 </html>
